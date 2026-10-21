@@ -1,0 +1,409 @@
+Je veux que tu adaptes la page de mariage existante dans ce projet.
+
+IMPORTANT :
+- Ne repars PAS de zéro.
+- Commence par analyser le code existant, sa structure, les composants, les styles et les animations déjà présentes.
+- Conserve autant que possible l'architecture et les choix techniques existants s'ils sont pertinents.
+- Le résultat doit être propre, maintenable et responsive.
+- Je n'ai PAS encore les visuels définitifs (enveloppe, fleurs, cachet, faire-part, photo, etc.).
+- Tu dois donc construire l'expérience avec des placeholders réalistes et facilement remplaçables plus tard.
+- Ne crée pas de faux visuels complexes qui seraient difficiles à remplacer.
+- Prévois clairement dans le code où chaque asset définitif sera injecté.
+
+## DIRECTION ARTISTIQUE
+
+Je veux une expérience élégante, romantique et assez haut de gamme, mais pas kitsch ni "site de mariage template".
+
+Palette :
+- ivoire / crème comme fond principal
+- vert sauge comme couleur principale
+- petites touches très légères de blanc, beige et éventuellement jaune/orange pâle
+- fleurs style aquarelle : roses blanches, gypsophile, eucalyptus
+- beaucoup d'espace vide
+- typographie élégante : serif pour les titres + éventuellement une écriture manuscrite très subtile pour certains éléments
+- éviter les effets trop flashy ou les animations permanentes
+
+L'idée générale est de donner l'impression de manipuler un véritable faire-part physique.
+
+## CONCEPT DE L'EXPÉRIENCE
+
+Le parcours doit être :
+
+1. enveloppe fermée
+2. ouverture / révélation du contenu
+3. découverte d'une photo + du Save the Date
+4. consultation du Save the Date
+5. countdown
+6. RSVP
+
+Le site doit davantage ressembler à une petite expérience interactive qu'à un site de mariage classique avec une navbar et plusieurs sections visibles immédiatement.
+
+---
+
+# ÉCRAN 1 — ENVELOPPE
+
+Créer une première vue très minimaliste.
+
+Fond :
+- ivoire / crème
+- éventuellement une texture papier très subtile
+- quelques éléments floraux aquarelle très discrets dans les coins
+- ne pas surcharger
+
+Au centre :
+- une enveloppe réaliste sous forme d'image/placeholder
+- éventuellement un cachet de cire avec nos initiales lorsqu'on aura le vrai asset
+
+IMPORTANT :
+L'enveloppe définitive sera une image PNG/WebP réaliste.
+Elle ne sera probablement PAS une SVG animée.
+
+Donc ne construis pas une animation complexe de vraie ouverture de l'enveloppe avec une flap SVG.
+
+À la place, traite l'enveloppe comme un objet physique interactif.
+
+Interaction :
+- au hover desktop : très léger mouvement / scale / ombre
+- sur mobile : feedback tactile visuel
+- au clic/tap : transition vers le contenu de l'enveloppe
+
+Le texte peut simplement être quelque chose de très discret comme :
+"Touchez l'enveloppe pour l'ouvrir"
+mais il ne faut PAS afficher "Save the Date" sur l'enveloppe fermée.
+
+La première vue doit rester mystérieuse et élégante.
+
+---
+
+# TRANSITION DE L'ENVELOPPE
+
+Quand l'utilisateur clique sur l'enveloppe :
+
+Je veux une transition immersive qui donne l'impression qu'on entre dans l'enveloppe.
+
+Par exemple :
+- zoom léger vers l'enveloppe
+- déplacement du contenu
+- fade / transition douce
+- éventuellement effet de profondeur/parallax très léger
+
+Pas besoin de simuler physiquement l'ouverture de l'enveloppe.
+
+L'objectif est que l'utilisateur ait vraiment l'impression :
+"je viens d'ouvrir une enveloppe".
+
+Utiliser GSAP si le projet l'utilise déjà / si cela apporte quelque chose.
+
+---
+
+# ÉCRAN 2 — CONTENU DE L'ENVELOPPE
+
+Afficher visuellement les éléments qui étaient contenus dans l'enveloppe.
+
+Il doit y avoir :
+
+1. une petite bande de photomaton verticale
+2. une carte / lettre Save the Date
+
+Pour l'instant, utiliser des placeholders clairement identifiés dans le code.
+
+Exemple de structure :
+
+- photo placeholder vertical avec ratio proche d'une bande photomaton
+- carte ivoire ou blanc cassé avec bord légèrement texturé
+- quelques fleurs décoratives autour
+
+Les deux éléments ne doivent pas être parfaitement alignés.
+
+Je veux une composition qui ressemble à des objets posés physiquement :
+- légère rotation
+- léger décalage
+- petites différences de profondeur
+- ombres très douces
+
+Cela doit être élégant, pas "collage Pinterest".
+
+---
+
+# INTERACTION AVEC LA PHOTO
+
+La bande photomaton doit être interactive.
+
+Au tap/clic :
+
+- elle passe légèrement au premier plan
+- elle s'agrandit
+- elle se redresse légèrement
+- son ombre devient plus visible
+- les autres éléments reculent légèrement
+- éventuellement quelques pétales apparaissent/dispersent très subtilement autour
+
+Au deuxième clic :
+- elle revient à sa position initiale.
+
+IMPORTANT :
+L'effet doit fonctionner particulièrement bien sur mobile.
+
+Ne pas dépendre uniquement du hover.
+
+---
+
+# INTERACTION AVEC LA CARTE
+
+La carte Save the Date doit également être interactive.
+
+Quand on clique/tape dessus :
+
+- elle vient au premier plan
+- transition vers une vue plus grande / plein écran
+- la composition précédente disparaît progressivement
+- on arrive sur la page Save the Date
+
+Cette interaction doit donner l'impression de prendre la carte dans l'enveloppe pour la lire.
+
+---
+
+# ÉCRAN 3 — SAVE THE DATE
+
+Cette page doit être très minimaliste.
+
+IMPORTANT :
+Un Save the Date ne contient PAS encore toutes les informations pratiques.
+
+Afficher uniquement par exemple :
+
+SAVE THE DATE
+
+Elisabeth & [Prénom]
+
+03 JUILLET 2027
+
+Pas d'adresse.
+Pas d'horaire.
+Pas de programme.
+Pas de formulaire.
+
+L'objectif est uniquement de communiquer la date.
+
+Design :
+- fond ivoire
+- composition florale aquarelle
+- typographie élégante
+- beaucoup d'espace
+- éventuellement la carte physique comme élément central
+
+Prévoir une transition douce depuis la carte physique vers cette page.
+
+---
+
+# ÉCRAN 4 — COUNTDOWN
+
+Créer ensuite une page dédiée au compte à rebours.
+
+Exemple :
+
+03 JUILLET 2027
+
+J − XXX
+
+avec éventuellement :
+
+XX jours
+XX heures
+XX minutes
+XX secondes
+
+Le countdown doit être réellement calculé à partir du 3 juillet 2027 et se mettre à jour.
+
+Ajouter ensuite deux actions discrètes :
+
+"Ajouter au calendrier"
+
+avec :
+- Google Calendar
+- Apple Calendar / fichier .ics si pertinent
+
+Ces boutons doivent rester très élégants et ne pas ressembler à des boutons SaaS.
+
+---
+
+# ÉCRAN 5 — RSVP
+
+Créer une page RSVP très simple et élégante.
+
+Titre :
+
+"On compte sur vous ♡"
+
+Puis :
+
+"Pourriez-vous nous confirmer votre présence ?"
+
+Deux choix :
+- Oui, avec grand plaisir
+- Malheureusement non
+
+Si "Oui" :
+afficher progressivement les champs nécessaires.
+
+Par exemple :
+- prénom / nom
+- éventuellement message
+
+Le formulaire doit rester très court.
+
+Après soumission :
+transformer visuellement le formulaire en une petite carte / confirmation élégante.
+
+Exemple :
+
+"Merci ♡
+Votre réponse a bien été enregistrée."
+
+---
+
+# NAVIGATION
+
+Je ne veux PAS une navbar classique dès le début.
+
+L'expérience doit rester immersive.
+
+La navigation peut apparaître progressivement après l'ouverture de l'enveloppe.
+
+Elle doit être discrète :
+- initiales
+- petit cœur
+- menu minimal
+- éventuellement indicateur de progression
+
+Éviter :
+"Accueil | Notre histoire | Programme | Galerie | RSVP"
+
+Le site est volontairement petit et intime.
+
+---
+
+# RESPONSIVE / MOBILE FIRST
+
+C'est très important.
+
+La majorité des invités ouvriront probablement le site depuis un lien WhatsApp sur leur téléphone.
+
+Donc :
+- concevoir d'abord pour mobile
+- interactions tactiles
+- zones de clic suffisamment grandes
+- aucune interaction essentielle basée sur hover
+- éviter les textes trop petits
+- éviter les animations qui rendent le site lent
+- prévoir correctement les différentes hauteurs d'écran
+- ne pas supposer que 100vh = hauteur réellement disponible sur mobile
+
+Desktop doit ensuite être une adaptation élégante du mobile.
+
+---
+
+# ANIMATIONS
+
+Je veux montrer mes compétences en développement / GSAP, mais les animations doivent servir l'expérience.
+
+PRIORITÉ aux animations suivantes :
+
+1. enveloppe → contenu
+2. interaction avec la photo
+3. carte → page Save the Date
+4. transitions entre les pages
+5. apparition subtile des fleurs
+6. petites animations de pétales
+7. countdown
+8. états du formulaire RSVP
+
+Éviter :
+- animations permanentes partout
+- gros parallaxes
+- texte qui vole dans tous les sens
+- transitions trop rapides
+- effets "wedding website template"
+- confettis
+- grosses animations de fleurs
+
+L'animation doit donner une impression de papier, de profondeur et de tactilité.
+
+---
+
+# GESTION DES ASSETS
+
+Je n'ai actuellement PAS les assets définitifs.
+
+Crée donc une structure permettant de les remplacer facilement.
+
+Par exemple :
+
+/assets/wedding/
+  envelope.webp
+  wax-seal.webp
+  photobooth.webp
+  flowers/
+  petals/
+  invitation.webp
+
+Pour l'instant, utiliser des placeholders simples mais bien dimensionnés.
+
+IMPORTANT :
+Le code ne doit pas être construit autour des dimensions exactes des placeholders.
+
+Quand je recevrai les vrais assets, je veux pouvoir simplement remplacer :
+
+envelope-placeholder.png
+→ envelope.webp
+
+sans devoir refaire toute l'animation.
+
+Prévoir également des variables / constantes pour les assets.
+
+---
+
+# ARCHITECTURE
+
+Avant de modifier le code :
+
+1. analyse le projet existant
+2. identifie les composants/pages existants
+3. identifie ce qui peut être réutilisé
+4. identifie ce qui doit être refactoré
+5. puis implémente progressivement la nouvelle expérience
+
+Ne supprime pas arbitrairement du code existant.
+
+Si une partie de l'implémentation actuelle est bonne, conserve-la.
+
+Si tu proposes une nouvelle architecture, explique brièvement pourquoi.
+
+---
+
+# IMPORTANT : NE PAS FINALISER LE DESIGN AVEC DES ASSETS INVENTÉS
+
+Les vrais visuels arriveront plus tard.
+
+Donc pour cette première étape, concentre-toi sur :
+
+- layout
+- responsive
+- interactions
+- transitions
+- architecture
+- gestion des états
+- GSAP
+- hiérarchie visuelle
+- placeholders
+- navigation
+
+Les placeholders doivent permettre de juger la composition et les animations sans prétendre être les visuels définitifs.
+
+À la fin :
+- lance/build le projet
+- vérifie qu'il n'y a pas d'erreurs
+- vérifie particulièrement le comportement mobile
+- vérifie les transitions et les états
+- donne-moi un résumé très court des modifications effectuées
+- indique-moi clairement où je devrai remplacer les placeholders par les vrais assets.
