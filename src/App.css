@@ -434,7 +434,8 @@ button.envelope-hint {
   color: var(--ink);
 }
 
-.field input {
+.field input,
+.field textarea {
   font: inherit;
   font-size: 16px;
   padding: 8px 13px;
@@ -444,7 +445,8 @@ button.envelope-hint {
   color: var(--text-h);
 }
 
-.field input:focus {
+.field input:focus,
+.field textarea:focus {
   outline: none;
   border-color: var(--ink-button);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink-button) 18%, transparent);

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { GOOGLE_SCRIPT_URL } from "../config";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -7,7 +7,7 @@ export function AddressForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [submittedName, setSubmittedName] = useState("");
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const form = event.currentTarget;
@@ -19,6 +19,7 @@ export function AddressForm() {
       codePostal: getField(formData, "codePostal"),
       ville: getField(formData, "ville"),
       pays: getField(formData, "pays"),
+      message: getField(formData, "message"),
     };
 
     const rueInput = form.elements.namedItem("rue") as HTMLInputElement;
@@ -117,6 +118,11 @@ export function AddressForm() {
           defaultValue="Belgique"
           required
         />
+      </div>
+
+      <div className="field">
+        <label htmlFor="message">Un petit mot pour nous (optionnel)</label>
+        <textarea id="message" name="message" placeholder="" rows={3} />
       </div>
 
       <button type="submit" disabled={status === "submitting"}>
