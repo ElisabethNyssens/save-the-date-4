@@ -86,6 +86,13 @@ export function CountdownScene({ onBack }: CountdownSceneProps) {
       </section>
 
       <p className="countdown-signoff countdown-reveal">À très vite</p>
+
+      <footer className="credit">
+        Fleurs peintes par{" "}
+        <a href="https://mariealix.lovable.app/" target="_blank" rel="noopener">
+          Marie-Alix N.
+        </a>
+      </footer>
     </div>
   );
 }
