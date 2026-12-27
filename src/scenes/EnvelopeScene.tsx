@@ -280,13 +280,13 @@ export function EnvelopeScene({ onContinue }: EnvelopeSceneProps) {
     <div className="scene envelope-scene" ref={sceneRef}>
       <img
         className="flowers-bl"
-        src="/assets/wedding/flowers/flowers1.png"
+        src={`${import.meta.env.BASE_URL}assets/wedding/flowers/flowers1.png`}
         alt=""
         aria-hidden="true"
       />
       <img
         className="flowers-br"
-        src="/assets/wedding/flowers/flowers2.png"
+        src={`${import.meta.env.BASE_URL}assets/wedding/flowers/flowers2.png`}
         alt=""
         aria-hidden="true"
       />

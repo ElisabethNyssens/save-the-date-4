@@ -31,13 +31,13 @@ export function CountdownScene({ onBack }: CountdownSceneProps) {
     <div className="scene countdown-scene" ref={sceneRef}>
       <img
         className="flowers-bl"
-        src="/assets/wedding/flowers/flowers1.png"
+        src={`${import.meta.env.BASE_URL}assets/wedding/flowers/flowers1.png`}
         alt=""
         aria-hidden="true"
       />
       <img
         className="flowers-br"
-        src="/assets/wedding/flowers/flowers2.png"
+        src={`${import.meta.env.BASE_URL}assets/wedding/flowers/flowers2.png`}
         alt=""
         aria-hidden="true"
       />
@@ -49,7 +49,7 @@ export function CountdownScene({ onBack }: CountdownSceneProps) {
       <header className="countdown-hero countdown-reveal">
         <img
           className="countdown-bouquet"
-          src="/assets/wedding/flowers/flowers3.png"
+          src={`${import.meta.env.BASE_URL}assets/wedding/flowers/flowers3.png`}
           alt=""
           aria-hidden="true"
         />

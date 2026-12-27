@@ -12,25 +12,25 @@ export type WeddingAsset = {
 
 export const WEDDING_ASSETS = {
   envelopeClosed: {
-    src: "/assets/wedding/envelope-closed.png",
+    src: `${import.meta.env.BASE_URL}assets/wedding/envelope-closed.png`,
     alt: "Enveloppe",
   },
   // Enveloppe ouverte : 4 calques exportés sur le même plan de travail (mêmes dimensions),
   // superposés dans cet ordre : dos → photomaton → lettre → devant.
   envelopeOpenBack: {
-    src: "/assets/wedding/envelope-back.png",
+    src: `${import.meta.env.BASE_URL}assets/wedding/envelope-back.png`,
     alt: "",
   },
   letter: {
-    src: "/assets/wedding/letter.png",
+    src: `${import.meta.env.BASE_URL}assets/wedding/letter.png`,
     alt: "Save the date",
   },
   photobooth: {
-    src: "/assets/wedding/photobooth.png",
+    src: `${import.meta.env.BASE_URL}assets/wedding/photobooth.png`,
     alt: "Bande photomaton",
   },
   envelopeOpenFront: {
-    src: "/assets/wedding/envelope-front.png",
+    src: `${import.meta.env.BASE_URL}assets/wedding/envelope-front.png`,
     alt: "",
   },
 } as const satisfies Record<string, WeddingAsset>;
